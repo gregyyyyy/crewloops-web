@@ -130,10 +130,14 @@ a.badge:hover { filter: brightness(1.08); }
 
 /* ---------- Unions ---------- */
 .unions { background: linear-gradient(180deg, var(--surface2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
-.box > div { max-width: 40em; }
-.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 750; padding: 15px 22px; border-radius: 14px; }
-.btn:hover { color: var(--accent-ink); background: var(--accent-hi); }
+.pricing { max-width: 40em; }
+/* Closing: one more reminder to get the app, same in all three crew apps */
+.closing { text-align: center; margin-top: 96px; }
+.closing .lead { margin-left: auto; margin-right: auto; }
+.closing .cta { justify-content: center; }
+.closing .ask { margin: 26px 0 0; color: var(--muted); font-size: 15px; }
+.closing .ask a { font-weight: 650; }
+@media (max-width: 720px) { .closing { margin-top: 64px; } }
 
 /* ---------- Privacy band ---------- */
 .privacy { background: linear-gradient(180deg, var(--surface2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -199,9 +203,15 @@ footer .family a.cd b { color: #A596FF; }
 @media (max-width: 720px) { .tiers { grid-template-columns: 1fr; } }
 
 /* ---------- The app, shown as it is ---------- */
-.phone { background: var(--surface2); border-radius: 40px; padding: 9px; box-shadow: 0 0 0 1px #24386A, 0 30px 70px rgba(0, 0, 0, .45); }
-.phone img { width: 100%; height: auto; border-radius: 32px; aspect-ratio: 640 / 1150; object-fit: cover; object-position: top; }
-.hero-phone { width: min(330px, 78vw); margin: 0 auto; }
+/* Hero phone: same frame in all three crew apps (bezel, island, tab bar) */
+.phone { justify-self: center; width: min(340px, 86vw); margin: 0 auto; border-radius: 52px; padding: 11px; background: linear-gradient(160deg, #2B3B60, #0D1830 45%, #1B2A4B); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9), 0 0 0 1px #2B3E6B, 0 0 120px -40px rgba(108,152,255,.4); position: relative; }
+.phone .screen { border-radius: 42px; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
+.phone .island { width: 92px; height: 26px; border-radius: 20px; background: #000; margin: 10px auto 8px; flex: none; }
+.phone img { width: 100%; height: auto; aspect-ratio: 640 / 1150; object-fit: cover; object-position: top; }
+.tabbar { display: flex; justify-content: space-around; border-top: 1px solid var(--line); background: var(--surface); padding: 8px 6px 20px; color: var(--muted); font-size: 9.5px; font-weight: 700; }
+.tabbar > span { display: grid; justify-items: center; gap: 2px; }
+.tabbar > span.on { color: var(--accent); }
+.tabbar i { font-style: normal; font-size: 16px; line-height: 19px; }
 /* each step shows its screen: the top part of the app, cut off softly at the bottom */
 .step { overflow: hidden; }
 .shotbox { margin: -30px -28px 26px; padding: 24px 28px 0; background: var(--surface2); height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
