@@ -8,7 +8,8 @@ const files = (new URLSearchParams(location.search).get('f') || '').split(',').f
 (async () => {
   const out = [];
   for (const f of files) out.push({ name: f, blob: await (await fetch(f)).blob() });
-  if (window.opener) window.opener.postMessage({ crewloopsShots: out }, 'https://appstoreconnect.apple.com');
+  const to = window.parent !== window ? window.parent : window.opener;
+  if (to) to.postMessage({ crewloopsShots: out }, 'https://appstoreconnect.apple.com');
   document.getElementById('s').textContent = out.length + ' sent';
 })();
 </script>
