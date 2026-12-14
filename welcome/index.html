@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08142B">
-<title>CrewLoops – 3 months free</title>
+<title>CrewLoops</title>
 <meta property="og:title" content="CrewLoops – 3 months free">
 <meta property="og:image" content="https://crewloops.com/assets/og.png">
 <!-- Business-card QR code (crewloops.com/welcome). Not linked anywhere on the website.
@@ -28,6 +28,10 @@ li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.4
 li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:13px;display:grid;place-items:center;margin-top:1px}
 .btn{display:block;width:100%;max-width:340px;margin:32px auto 0;padding:17px 20px;border-radius:16px;background:var(--accent);color:#06102A;font-size:17px;font-weight:700;text-decoration:none}
 </style>
+<link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/site.webmanifest?v=4">
 </head>
 <body>
 <main>
@@ -50,7 +54,7 @@ li b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent)
   var android = /Android/i.test(ua);
   var de = /^de\b/i.test(navigator.language || '');
   var t = TEXT[de ? 'de' : 'en'];
-  if (de) { document.documentElement.lang = 'de'; document.title = 'CrewLoops – 3 Monate gratis';
+  if (de) { document.documentElement.lang = 'de'; document.title = 'CrewLoops';
     document.getElementById('eyebrow').textContent = 'Willkommen bei CrewLoops'; document.getElementById('title').textContent = '3 Monate gratis'; }
   document.getElementById('lead').textContent = t.lead;
   document.getElementById('list').innerHTML = t.b.map(function (x) { return '<li><b>✓</b><span></span></li>'; }).join('');
