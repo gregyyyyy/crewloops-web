@@ -27,20 +27,20 @@ button[disabled]{opacity:.6}
 </form>
 <script>
 (function(){
-var APP='crewloops',K='preview-folder',de=(navigator.language||'en').slice(0,2)==='de',h=document.documentElement;
+var APP='crewloops',START='?demosetup',K='preview-folder',de=(navigator.language||'en').slice(0,2)==='de',h=document.documentElement;
 h.dataset.lang=de?'de':'en';h.lang=h.dataset.lang;
 var f=document.getElementById('f'),p=document.getElementById('p'),b=document.getElementById('b'),err=document.getElementById('err');
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function set(v){try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}}
-function open(d){return fetch('/app-preview/'+d+'/index.html',{method:'HEAD',cache:'no-store'}).then(function(r){
-  if(!r.ok)return false;set(d);location.replace('/app-preview/'+d+'/'+location.search+location.hash);return true})}
+function open(d,first){return fetch('/app-preview/'+d+'/index.html',{method:'HEAD',cache:'no-store'}).then(function(r){
+  if(!r.ok)return false;set(d);location.replace('/app-preview/'+d+'/'+(location.search||(first?START:''))+location.hash);return true})}
 function name(pw){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(APP+':'+pw)).then(function(buf){
   return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,32)})}
 function show(){f.hidden=false;p.focus()}
 var d=get();
 if(d&&/^[0-9a-f]{32}$/.test(d))open(d).then(function(ok){if(!ok){set(null);show()}}).catch(show);else show();
 f.onsubmit=function(e){e.preventDefault();err.textContent='';b.disabled=true;
-  name(p.value).then(open).then(function(ok){if(!ok){b.disabled=false;err.textContent=de?'Das Passwort stimmt nicht.':'That password is not right.';p.select()}})
+  name(p.value).then(function(d){return open(d,true)}).then(function(ok){if(!ok){b.disabled=false;err.textContent=de?'Das Passwort stimmt nicht.':'That password is not right.';p.select()}})
   .catch(function(){b.disabled=false;err.textContent=de?'Keine Verbindung – bitte nochmals versuchen.':'No connection – please try again.'})};
 })();
 </script></body></html>
