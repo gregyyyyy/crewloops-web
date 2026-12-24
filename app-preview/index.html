@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CrewLoops – Preview</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08142B">
+<link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+html[data-lang="en"] [lang="de"],html[data-lang="de"] [lang="en"]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#08142B;color:#EEF2FB;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+form{width:100%;max-width:380px;background:#101F3F;border-radius:22px;padding:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:22px}
+.brand img{width:36px;height:36px;border-radius:9px}.brand b{color:#6C98FF}
+h1{font-size:22px;line-height:1.25;margin:0 0 8px}p{color:#B5C1DE;margin:0 0 18px;font-size:15px}
+input{width:100%;font:inherit;color:#EEF2FB;background:#08142B;border:1px solid transparent;border-radius:14px;padding:14px 16px;outline:none}
+input:focus{border-color:#6C98FF}
+button{width:100%;margin-top:12px;font:inherit;font-weight:700;color:#061026;background:#6C98FF;border:0;border-radius:14px;padding:14px 16px;cursor:pointer}
+button[disabled]{opacity:.6}
+#err{color:#FF8A7A;font-size:14px;min-height:20px;margin:10px 0 0}
+</style></head><body>
+<form id="f" autocomplete="off" hidden>
+  <div class="brand"><img src="/apple-touch-icon.png" alt="" width="36" height="36"><span>Crew<b>Loops</b></span></div>
+  <h1><span lang="en">App preview</span><span lang="de">App-Vorschau</span></h1>
+  <p><span lang="en">This preview is for invited people. Please enter the password you were given.</span><span lang="de">Diese Vorschau ist für eingeladene Personen. Bitte gib das Passwort ein, das du bekommen hast.</span></p>
+  <input id="p" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Password" placeholder="Password">
+  <button id="b" type="submit"><span lang="en">Open</span><span lang="de">Öffnen</span></button>
+  <div id="err" role="alert"></div>
+</form>
+<script>
+(function(){
+var APP='crewloops',K='preview-folder',de=(navigator.language||'en').slice(0,2)==='de',h=document.documentElement;
+h.dataset.lang=de?'de':'en';h.lang=h.dataset.lang;
+var f=document.getElementById('f'),p=document.getElementById('p'),b=document.getElementById('b'),err=document.getElementById('err');
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}}
+function open(d){return fetch('/app-preview/'+d+'/index.html',{method:'HEAD',cache:'no-store'}).then(function(r){
+  if(!r.ok)return false;set(d);location.replace('/app-preview/'+d+'/'+location.search+location.hash);return true})}
+function name(pw){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(APP+':'+pw)).then(function(buf){
+  return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,32)})}
+function show(){f.hidden=false;p.focus()}
+var d=get();
+if(d&&/^[0-9a-f]{32}$/.test(d))open(d).then(function(ok){if(!ok){set(null);show()}}).catch(show);else show();
+f.onsubmit=function(e){e.preventDefault();err.textContent='';b.disabled=true;
+  name(p.value).then(open).then(function(ok){if(!ok){b.disabled=false;err.textContent=de?'Das Passwort stimmt nicht.':'That password is not right.';p.select()}})
+  .catch(function(){b.disabled=false;err.textContent=de?'Keine Verbindung – bitte nochmals versuchen.':'No connection – please try again.'})};
+})();
+</script></body></html>
